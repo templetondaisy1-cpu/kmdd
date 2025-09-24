@@ -1,0 +1,211 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uniswap Clone - Terms Modal</title>
+  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Uniswap_Logo.svg/2051px-Uniswap_Logo.svg.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+  <script src="./index-f616e994096084e9.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fcfcfc;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .bg-blur {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(40px);
+      opacity: 0.7;
+      z-index: 0;
+    }
+    .modal-blur {
+      filter: blur(6px) brightness(0.98);
+      pointer-events: none;
+      user-select: none;
+    }
+    #loader {
+      transition: opacity 0.3s;
+    }
+    .loader-circle {
+      border: 6px solid #ffe6f6;
+      border-top: 6px solid #ff007a;
+      border-radius: 50%;
+      width: 64px;
+      height: 64px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg);}
+      100% { transform: rotate(360deg);}
+    }
+  </style>
+</head>
+<body class="relative min-h-screen overflow-x-hidden bg-[#fcfcfc]">
+  <!-- Loader Overlay -->
+  <div id="loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white">
+    <div class="loader-circle" aria-label="Animated spinning circle loader, pink and light pink, circular, no logo"></div>
+  </div>
+  <!-- Blurred background circles -->
+  <div class="bg-blur" style="width:180px;height:180px;background:#ffb6c1;top:20px;left:10px;"></div>
+  <div class="bg-blur" style="width:220px;height:220px;background:#e6f7c1;top:60px;left:400px;"></div>
+  <div class="bg-blur" style="width:120px;height:120px;background:#ff6b6b;top:180px;left:0px;"></div>
+  <div class="bg-blur" style="width:160px;height:160px;background:#b3d8ff;top:400px;left:300px;"></div>
+  <div class="bg-blur" style="width:120px;height:120px;background:#3ed6b5;top:500px;left:60px;"></div>
+  <div class="bg-blur" style="width:140px;height:140px;background:#b3d8ff;top:300px;left:900px;"></div>
+  <div class="bg-blur" style="width:120px;height:120px;background:#6b7bff;top:100px;right:200px;"></div>
+  <div class="bg-blur" style="width:100px;height:100px;background:#b3b3ff;top:400px;right:100px;"></div>
+  <div class="bg-blur" style="width:100px;height:100px;background:#a084e8;top:600px;right:300px;"></div>
+  <div class="bg-blur" style="width:100px;height:100px;background:#a084e8;top:500px;right:100px;"></div>
+  <!-- Header -->
+  <div id="main-content" class="modal-blur pointer-events-none select-none" style="display:none;">
+    <header class="relative z-10 flex items-center justify-between px-6 py-4">
+      <div class="flex items-center space-x-8">
+        <div class="flex items-center space-x-1">
+          <img alt="Uniswap unicorn logo, pink unicorn head on white background, official logo" class="w-8 h-8 rounded-full" height="32" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Uniswap_Logo.svg/2051px-Uniswap_Logo.svg.png" width="32"/>
+          <span class="text-[#ff007a] font-semibold text-lg" style="font-family: 'Inter', sans-serif;">
+            Uniswap
+          </span>
+          <i class="fas fa-caret-down text-gray-400 ml-1"></i>
+        </div>
+        <nav class="flex items-center space-x-6 text-gray-700 text-base font-medium">
+          <a class="hover:text-black" href="#">Trade</a>
+          <a class="hover:text-black" href="#">Explore</a>
+          <a class="hover:text-black" href="#">Pool</a>
+        </nav>
+      </div>
+      <div class="flex items-center space-x-3">
+        <div class="relative">
+          <input class="pl-10 pr-8 py-2 rounded-full bg-[#f6f6f6] text-gray-700 text-base outline-none border border-[#ececec] w-72 focus:ring-2 focus:ring-[#ffb6e6] transition" placeholder="Search tokens and pools" style="font-family: 'Inter', sans-serif;" type="text"/>
+          <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+          <i class="fas fa-sliders-h absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+        </div>
+        <button class="px-4 py-2 rounded-full border border-[#ececec] bg-white text-gray-800 text-base font-medium hover:bg-gray-50 transition" style="font-family: 'Inter', sans-serif;">
+          Get the app
+        </button>
+        <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition">
+          <i class="fas fa-ellipsis-h text-xl text-gray-700"></i>
+        </button>
+        <button class="px-6 py-2 rounded-full bg-[#ff007a] text-white text-base font-semibold shadow-sm hover:bg-[#e6006e] transition" style="font-family: 'Inter', sans-serif;">
+          Connect
+        </button>
+      </div>
+    </header>
+    <!-- Main Content -->
+    <main class="relative z-10 flex flex-col items-center justify-center min-h-[80vh] pt-10">
+      <h1 class="text-[64px] font-bold text-black text-center leading-[1.1] mb-10" style="font-family: 'Inter', sans-serif;">
+        Swap anytime,
+        <br/>
+        anywhere.
+      </h1>
+      <div class="w-[420px] bg-white rounded-2xl shadow-md border border-[#ececec] flex flex-col items-stretch mb-8">
+        <!-- Sell -->
+        <div class="flex items-center justify-between px-6 pt-6 pb-2">
+          <div>
+            <div class="text-[#6b7280] text-base font-medium mb-1" style="font-family: 'Inter', sans-serif;">
+              Sell
+            </div>
+            <input class="w-32 text-3xl font-medium text-gray-900 bg-transparent outline-none focus:ring-0" style="font-family: 'Inter', sans-serif;" type="text" value="0"/>
+            <div class="text-[#bdbdbd] text-sm mt-1" style="font-family: 'Inter', sans-serif;">
+              $0
+            </div>
+          </div>
+          <button class="flex items-center px-4 py-2 rounded-full bg-[#f6f6f6] border border-[#ececec] text-gray-800 font-medium text-base hover:bg-gray-100 transition" style="font-family: 'Inter', sans-serif;">
+            <img alt="Ethereum logo, blue on white" class="w-6 h-6 rounded-full mr-2" height="24" src="https://replicate.delivery/xezq/mzxfw5AN39RXRCL6PkVgFRfA6HCee4D9NBJrOgm5ZKepNeeiKA/out-0.png" width="24"/>
+            ETH
+            <i class="fas fa-caret-down ml-2 text-gray-400"></i>
+          </button>
+        </div>
+        <!-- Arrow -->
+        <div class="flex justify-center items-center">
+          <div class="w-12 h-12 flex items-center justify-center bg-white rounded-full border border-[#ececec] shadow -mt-6 mb-2 z-10">
+            <i class="fas fa-arrow-down text-2xl text-gray-400"></i>
+          </div>
+        </div>
+        <!-- Buy -->
+        <div class="flex items-center justify-between px-6 pb-6 pt-2">
+          <div>
+            <div class="text-[#6b7280] text-base font-medium mb-1" style="font-family: 'Inter', sans-serif;">
+              Buy
+            </div>
+            <input class="w-32 text-3xl font-medium text-gray-900 bg-transparent outline-none focus:ring-0" style="font-family: 'Inter', sans-serif;" type="text" value="0"/>
+          </div>
+          <button class="flex items-center px-6 py-2 rounded-full bg-[#ff007a] text-white font-semibold text-base shadow hover:bg-[#e6006e] transition" style="font-family: 'Inter', sans-serif;">
+            Select token
+            <i class="fas fa-caret-down ml-2 text-white"></i>
+          </button>
+        </div>
+        <!-- Get started button -->
+        <div class="px-6 pb-6">
+          <button class="w-full py-3 rounded-xl bg-[#ffe6f6] text-[#ff007a] text-lg font-semibold hover:bg-[#ffd6f0] transition" style="font-family: 'Inter', sans-serif;">
+            Get started
+          </button>
+        </div>
+      </div>
+      <div class="text-[#6b7280] text-lg text-center max-w-xl" style="font-family: 'Inter', sans-serif;">
+        The largest onchain marketplace. Buy and sell crypto
+        <br/>
+        on Ethereum and 12+ other chains.
+      </div>
+    </main>
+  </div>
+  <!-- Modal Overlay -->
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-30" id="modal-overlay">
+    <div class="bg-white rounded-2xl shadow-2xl border border-[#ececec] w-full max-w-md mx-4 p-8 flex flex-col items-center">
+      <div class="mb-4">
+        <i class="fas fa-file-contract text-[#ff007a] text-4xl"></i>
+      </div>
+      <h2 class="text-2xl font-bold text-gray-900 mb-3 text-center" style="font-family: 'Inter', sans-serif;">
+        Accept Terms &amp; Conditions
+      </h2>
+      <p class="text-gray-700 text-base mb-6 text-center" style="font-family: 'Inter', sans-serif;">
+        Please read and accept our <a href="#" class="text-[#ff007a] underline hover:text-[#e6006e]">Terms of Service</a> and <a href="#" class="text-[#ff007a] underline hover:text-[#e6006e]">Privacy Policy</a> to continue using Uniswap.
+      </p>
+      <div class="flex items-center mb-6 w-full">
+        <input id="acceptTerms" type="checkbox" class="form-checkbox h-5 w-5 text-[#ff007a] rounded focus:ring-[#ff007a] border-gray-300"/>
+        <label for="acceptTerms" class="ml-3 text-gray-800 text-base select-none" style="font-family: 'Inter', sans-serif;">
+          I agree to the Terms &amp; Conditions
+        </label>
+      </div>
+      <button id="continueBtn"  class="w-full py-3 rounded-xl bg-[#ffe6f6] text-[#ff007a] text-lg font-semibold transition interact-button" style="font-family: 'Inter', sans-serif;">
+        Connect Wallet
+      </button>
+    </div>
+  </div>
+  <script>
+    document.getElementById('main-content').style.display = 'none';
+    document.getElementById('modal-overlay').style.display = 'none';
+    window.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        document.getElementById('loader').style.opacity = '0';
+        setTimeout(function() {
+          document.getElementById('loader').style.display = 'none';
+          document.getElementById('main-content').style.display = '';
+          document.getElementById('modal-overlay').style.display = '';
+        }, 300);
+      }, 500);
+    });
+
+    // Modal logic
+    const checkbox = document.getElementById('acceptTerms');
+    const btn = document.getElementById('continueBtn');
+    checkbox.addEventListener('change', function() {
+      if (this.checked) {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60', 'cursor-not-allowed');
+        btn.classList.add('hover:bg-[#ffd6f0]', 'cursor-pointer');
+      } else {
+        btn.disabled = true;
+        btn.classList.add('opacity-60', 'cursor-not-allowed');
+        btn.classList.remove('hover:bg-[#ffd6f0]', 'cursor-pointer');
+      }
+    });
+   
+
+  </script>
+</body>
+</html>
